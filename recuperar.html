@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperar contraseña | CZETA-GANG</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <h1>CZETA-GANG</h1>
+        <p>STORE</p>
+
+        <h2>Crear nueva contraseña</h2>
+
+        <form id="recuperar-form">
+
+            <input
+                type="password"
+                id="nueva-password"
+                placeholder="Nueva contraseña"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">
+                Guardar nueva contraseña
+            </button>
+
+        </form>
+
+        <p id="mensaje"></p>
+
+        <a href="admin.html">
+            Volver al administrador
+        </a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/recuperar.js"></script>
+
+</body>
+</html>
