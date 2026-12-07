@@ -1,7 +1,7 @@
 
 const supabase = supabaseClient;
 
-const numeroWhatsApp = "569XXXXXXXX";
+const numeroWhatsApp = "56941742413";
 
 const contenedor = document.getElementById("productos");
 const categoriaActual = document.body.dataset.categoria;
