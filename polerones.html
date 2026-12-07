@@ -1,33 +1,96 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="Polerones urbanos para hombres. CZETA-GANG STORE">
+
     <title>Polerones | CZETA-GANG STORE</title>
+
+    <!-- Tipografía del logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+
+    <!-- Estilos generales de toda la tienda -->
     <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body data-categoria="polerones">
 
+    <!-- BARRA SUPERIOR -->
+    <div class="barra-superior">
+        MODA URBANA MASCULINA
+        <span>✦</span>
+        ESTILO CON IDENTIDAD
+    </div>
+
+    <!-- ENCABEZADO PRINCIPAL -->
     <header class="encabezado">
+
         <a href="index.html" class="logo">
             <span class="nombre-logo">CZETA-GANG</span>
             <span class="subtitulo">STORE</span>
         </a>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="menu-principal">
+            <a href="index.html">INICIO</a>
+            <a href="poleras.html">POLERAS</a>
+            <a href="polerones.html" class="activo">POLERONES</a>
+            <a href="jeans.html">JEANS</a>
+        </nav>
+
+        <a href="index.html#colecciones" class="enlace-explorar">
+            COLECCIONES <span>↗</span>
+        </a>
+
     </header>
 
+    <!-- CONTENIDO DEL CATÁLOGO -->
     <main class="catalogo">
-        <a href="index.html" class="volver">← VOLVER AL INICIO</a>
+
+        <a href="index.html" class="volver">
+            ← VOLVER AL INICIO
+        </a>
+
+        <span class="sobrelinea">
+            CZETA-GANG / COLECCIÓN 02
+        </span>
+
         <h1>POLERONES</h1>
-        <p>Polerones urbanos con cristales, strass y pedrería.</p>
+
+        <p>
+            Polerones urbanos con bordados y detalles especiales.
+        </p>
+
+        <!-- PRODUCTOS CARGADOS DESDE SUPABASE -->
         <div id="productos" class="productos-grid"></div>
+
     </main>
 
+    <!-- PIE DE PÁGINA -->
     <footer>
-        <p>CZETA-GANG STORE © 2026</p>
+
+        <a href="index.html" class="footer-logo">
+            <span class="nombre-logo">CZETA-GANG</span>
+            <span class="subtitulo">STORE</span>
+        </a>
+
+        <p>MODA URBANA MASCULINA</p>
+
+        <div class="footer-linea"></div>
+
+        <small>© 2026 CZETA-GANG STORE</small>
+
     </footer>
 
+    <!-- CONEXIÓN CON SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/productos.js"></script>
+
 </body>
 </html>

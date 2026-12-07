@@ -4,44 +4,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <meta name="description" content="CZETA-GANG STORE: moda urbana masculina con identidad propia.">
 
-    <title>CZETA-GANG STORE | Moda urbana</title>
+    <title>CZETA-GANG STORE | Moda urbana masculina</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/estilos.css">
 </head>
 
-<body>
+<body class="pagina-inicio">
+
+    <!-- FRANJA SUPERIOR -->
+    <div class="barra-superior">
+        MODA URBANA MASCULINA
+        <span>✦</span>
+        ESTILO CON IDENTIDAD
+    </div>
 
     <!-- ENCABEZADO -->
     <header class="encabezado">
 
-        <a href="index.html" class="logo">
+        <a href="index.html" class="logo" aria-label="CZETA-GANG Store, inicio">
             <span class="nombre-logo">CZETA-GANG</span>
             <span class="subtitulo">STORE</span>
         </a>
 
+        <nav class="menu-principal" aria-label="Navegación principal">
+            <a href="#colecciones">COLECCIONES</a>
+            <a href="poleras.html">POLERAS</a>
+            <a href="polerones.html">POLERONES</a>
+            <a href="jeans.html">JEANS</a>
+        </nav>
+
+        <a href="#colecciones" class="enlace-explorar">
+            EXPLORAR <span>↗</span>
+        </a>
+
     </header>
 
-
-    <!-- CONTENIDO PRINCIPAL -->
     <main>
 
-        <!-- PORTADA -->
+        <!-- PORTADA PRINCIPAL -->
         <section class="portada">
 
-            <p class="etiqueta">Lo nuevo llegando</p>
+            <div class="portada-contenido">
 
-            <h1>EL ESTILO SE HACE NOTAR.</h1>
+                <span class="etiqueta">
+                    <i></i>
+                    CZETA-GANG / NUEVA IDENTIDAD
+                </span>
 
-            <p>Viste como quieras</p>
+                <p class="portada-pretitulo">
+                    NO SIGAS EL ESTILO.
+                </p>
+
+                <h1>HAZ QUE SE <em>NOTE.</em></h1>
+
+                <p class="portada-descripcion">
+                    Prendas urbanas, detalles que destacan y una identidad
+                    que habla por sí sola.
+                </p>
+
+                <a href="#colecciones" class="portada-boton">
+                    DESCUBRIR COLECCIÓN
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="portada-lateral">
+                C / G
+                <span>EST. 2026</span>
+            </div>
+
+            <div class="portada-indicador">
+                <span>01</span> — CZETA-GANG STORE
+            </div>
 
         </section>
 
+        <!-- FRANJA DECORATIVA -->
+        <section class="franja-conceptos">
+            <span>URBANO</span>
+            <b>✳</b>
+            <span>DETALLES</span>
+            <b>✳</b>
+            <span>ACTITUD</span>
+            <b>✳</b>
+            <span>IDENTIDAD</span>
+        </section>
+
+        <!-- PRESENTACIÓN -->
+        <section class="presentacion" id="colecciones">
+
+            <span class="sobrelinea">
+                01 / NUESTRA SELECCIÓN
+            </span>
+
+            <h2>
+                NO ES PARA PASAR<br>
+                <em>DESAPERCIBIDO.</em>
+            </h2>
+
+            <p>
+                Explora prendas elegidas para destacar. Encuentra tu próxima
+                combinación y construye tu propio estilo.
+            </p>
+
+        </section>
 
         <!-- CATEGORÍAS -->
         <section class="categorias">
 
-            <h2>EXPLORA NUESTROS CATÁLOGOS</h2>
+            <div class="titulo-seccion">
+
+                <div>
+                    <span class="sobrelinea">
+                        02 / ENCUENTRA TU ESTILO
+                    </span>
+
+                    <h2>EXPLORA LOS CATÁLOGOS</h2>
+                </div>
+
+                <span class="numero-seccion">
+                    03 CATEGORÍAS
+                </span>
+
+            </div>
 
             <div class="categorias-grid">
 
@@ -49,34 +142,41 @@
                 <a href="poleras.html" class="categoria">
 
                     <div class="categoria-foto foto-poleras"></div>
+                    <div class="categoria-numero">01</div>
 
-                    <h3>POLERAS</h3>
-
-                    <span>Ver colección →</span>
+                    <div class="categoria-info">
+                        <span>LA EXPRESIÓN</span>
+                        <h3>POLERAS</h3>
+                        <p>VER COLECCIÓN <b>↗</b></p>
+                    </div>
 
                 </a>
-
 
                 <!-- POLERONES -->
                 <a href="polerones.html" class="categoria">
 
                     <div class="categoria-foto foto-polerones"></div>
+                    <div class="categoria-numero">02</div>
 
-                    <h3>POLERONES</h3>
-
-                    <span>Ver colección →</span>
+                    <div class="categoria-info">
+                        <span>EL DETALLE</span>
+                        <h3>POLERONES</h3>
+                        <p>VER COLECCIÓN <b>↗</b></p>
+                    </div>
 
                 </a>
-
 
                 <!-- JEANS -->
                 <a href="jeans.html" class="categoria">
 
                     <div class="categoria-foto foto-jeans"></div>
+                    <div class="categoria-numero">03</div>
 
-                    <h3>JEANS</h3>
-
-                    <span>Ver colección →</span>
+                    <div class="categoria-info">
+                        <span>LA BASE</span>
+                        <h3>JEANS</h3>
+                        <p>VER COLECCIÓN <b>↗</b></p>
+                    </div>
 
                 </a>
 
@@ -84,15 +184,49 @@
 
         </section>
 
-    </main>
+        <!-- IDENTIDAD DE MARCA -->
+        <section class="marca-seccion">
 
+            <div class="marca-sello">C<span>/</span>G</div>
+
+            <span class="sobrelinea">
+                03 / NUESTRA IDENTIDAD
+            </span>
+
+            <h2>
+                NO ES SOLO ROPA.<br>
+                <strong>ES ACTITUD.</strong>
+            </h2>
+
+            <p>
+                Moda urbana masculina para quienes prefieren marcar
+                su propio camino. El estilo está en los detalles.
+            </p>
+
+            <a href="#colecciones">
+                ENCUENTRA TU ESTILO
+                <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
 
     <!-- PIE DE PÁGINA -->
     <footer>
 
-        <p>CZETA-GANG STORE © 2026</p>
+        <a href="index.html" class="footer-logo">
+            <span class="nombre-logo">CZETA-GANG</span>
+            <span class="subtitulo">STORE</span>
+        </a>
 
-        <p>Moda urbana masculina</p>
+        <p>MODA URBANA MASCULINA</p>
+
+        <div class="footer-linea"></div>
+
+        <small>
+            © 2026 CZETA-GANG STORE · TODOS LOS DERECHOS RESERVADOS
+        </small>
 
     </footer>
 

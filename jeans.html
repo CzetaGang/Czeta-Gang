@@ -1,34 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Jeans | CZETA-GANG STORE</title>
+
+    <!-- Misma tipografía de la página principal y administración -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/estilos.css">
 </head>
+
 <body data-categoria="jeans">
 
+    <div class="barra-superior">
+        MODA URBANA MASCULINA
+        <span>✦</span>
+        ESTILO CON IDENTIDAD
+    </div>
+
     <header class="encabezado">
+
         <a href="index.html" class="logo">
             <span class="nombre-logo">CZETA-GANG</span>
             <span class="subtitulo">STORE</span>
         </a>
+
+        <nav class="menu-principal">
+            <a href="index.html">INICIO</a>
+            <a href="poleras.html">POLERAS</a>
+            <a href="polerones.html">POLERONES</a>
+            <a href="jeans.html">JEANS</a>
+        </nav>
+
+        <a href="index.html#colecciones" class="enlace-explorar">
+            COLECCIONES <span>↗</span>
+        </a>
+
     </header>
 
     <main class="catalogo">
-        <a href="index.html" class="volver">← VOLVER AL INICIO</a>
+
+        <a href="index.html" class="volver">
+            ← VOLVER AL INICIO
+        </a>
+
+        <span class="sobrelinea">
+            CZETA-GANG / COLECCIÓN 03
+        </span>
+
         <h1>JEANS</h1>
-        <p>Jeans masculinos rasgados, con pedrería y detalles brillantes.</p>
+
+        <p>
+            Jeans masculinos rectos, rasgados y con detalles brillantes.
+        </p>
+
+        <!-- Aquí aparecen automáticamente los jeans de Supabase -->
         <div id="productos" class="productos-grid"></div>
+
     </main>
 
     <footer>
-        <p>CZETA-GANG STORE © 2026</p>
+
+        <a href="index.html" class="footer-logo">
+            <span class="nombre-logo">CZETA-GANG</span>
+            <span class="subtitulo">STORE</span>
+        </a>
+
+        <p>MODA URBANA MASCULINA</p>
+
+        <div class="footer-linea"></div>
+
+        <small>© 2026 CZETA-GANG STORE</small>
+
     </footer>
 
+    <!-- Conexión con Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase.js"></script>
     <script src="js/productos.js"></script>
+
 </body>
 </html>

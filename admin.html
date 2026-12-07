@@ -1,19 +1,29 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Administración | CZETA-GANG</title>
+    <title>Administración | CZETA-GANG STORE</title>
 
+    <!-- LETRA GÓTICA PARA EL LOGO -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <!-- ESTILOS -->
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
 
 <body class="admin-page">
 
-    <!-- INICIO DE SESIÓN -->
+    <!-- =================================
+         INICIO DE SESIÓN
+    ================================== -->
+
     <section id="inicio-sesion" class="login-screen">
 
         <div class="login-box">
@@ -25,25 +35,38 @@
 
             <div class="login-heading">
                 <span class="eyebrow">ACCESO PRIVADO</span>
+
                 <h2>Bienvenido</h2>
-                <p>Ingresa para administrar tu catálogo.</p>
+
+                <p>
+                    Ingresa a tu cuenta para administrar
+                    el catálogo de CZETA-GANG.
+                </p>
             </div>
 
             <form id="login-form">
 
-                <label for="email">Correo electrónico</label>
+                <label for="email">
+                    Correo electrónico
+                </label>
+
                 <input
                     type="email"
                     id="email"
                     placeholder="Ingresa tu correo"
+                    autocomplete="email"
                     required
                 >
 
-                <label for="password">Contraseña</label>
+                <label for="password">
+                    Contraseña
+                </label>
+
                 <input
                     type="password"
                     id="password"
                     placeholder="Ingresa tu contraseña"
+                    autocomplete="current-password"
                     required
                 >
 
@@ -61,7 +84,7 @@
 
             </form>
 
-            <p id="mensaje"></p>
+            <p id="mensaje" role="status" aria-live="polite"></p>
 
             <div class="login-footer">
                 CZETA-GANG STORE © 2026
@@ -72,17 +95,29 @@
     </section>
 
 
-    <!-- PANEL DE ADMINISTRACIÓN -->
+    <!-- =================================
+         PANEL DE ADMINISTRACIÓN
+    ================================== -->
+
     <section id="panel" hidden>
+
+        <!-- MENÚ LATERAL -->
 
         <aside class="admin-sidebar">
 
             <div class="sidebar-brand">
+
                 <h2>CZETA-GANG</h2>
+
                 <span>STORE ADMIN</span>
+
             </div>
 
-            <div class="sidebar-label">MENÚ PRINCIPAL</div>
+
+            <div class="sidebar-label">
+                MENÚ PRINCIPAL
+            </div>
+
 
             <nav class="sidebar-nav">
 
@@ -91,17 +126,20 @@
                     Inicio
                 </a>
 
-                <a href="#seccion-productos">
-                    <span>02</span>
-                    Productos
-                </a>
-
                 <a href="#seccion-agregar">
-                    <span>03</span>
+                    <span>02</span>
                     Agregar producto
                 </a>
 
+                <a href="#seccion-productos">
+                    <span>03</span>
+                    Productos publicados
+                </a>
+
             </nav>
+
+
+            <!-- PARTE INFERIOR DEL MENÚ -->
 
             <div class="sidebar-bottom">
 
@@ -123,30 +161,59 @@
         </aside>
 
 
+        <!-- CONTENIDO PRINCIPAL -->
+
         <main class="admin-main">
 
+
+            <!-- BARRA SUPERIOR -->
+
             <header class="admin-topbar">
+
                 <div>
-                    <span class="eyebrow">CZETA-GANG / CONTROL</span>
-                    <h1>Panel de administración</h1>
+
+                    <span class="eyebrow">
+                        CZETA-GANG / CONTROL
+                    </span>
+
+                    <h1>
+                        Panel de administración
+                    </h1>
+
                 </div>
 
                 <div class="admin-tag">
                     ADMINISTRADOR
                 </div>
+
             </header>
 
 
-            <!-- INICIO -->
-            <section id="panel-inicio" class="welcome-section">
+            <!-- =================================
+                 INICIO DEL PANEL
+            ================================== -->
+
+            <section
+                id="panel-inicio"
+                class="welcome-section"
+            >
 
                 <div>
-                    <span class="eyebrow">BIENVENIDO AL SISTEMA</span>
-                    <h2>Gestiona tu catálogo.</h2>
+
+                    <span class="eyebrow">
+                        BIENVENIDO AL SISTEMA
+                    </span>
+
+                    <h2>
+                        Gestiona tu catálogo.
+                    </h2>
+
                     <p>
-                        Administra tus prendas, precios, categorías
-                        e imágenes desde un solo lugar.
+                        Administra tus prendas, precios,
+                        categorías e imágenes desde un
+                        solo lugar.
                     </p>
+
                 </div>
 
                 <div class="welcome-decoration">
@@ -157,75 +224,181 @@
             </section>
 
 
-            <!-- TARJETAS -->
+            <!-- =================================
+                 TARJETAS DE ACCESO
+            ================================== -->
+
             <section class="dashboard-cards">
 
                 <article class="dashboard-card">
-                    <span class="card-number">01</span>
-                    <h3>Productos</h3>
-                    <p>Revisa tus prendas publicadas.</p>
-                    <a href="#seccion-productos">VER PRODUCTOS →</a>
+
+                    <span class="card-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Productos
+                    </h3>
+
+                    <p>
+                        Revisa las prendas que tienes
+                        publicadas en tu catálogo.
+                    </p>
+
+                    <a href="#seccion-productos">
+                        VER PRODUCTOS →
+                    </a>
+
                 </article>
+
 
                 <article class="dashboard-card highlighted">
-                    <span class="card-number">02</span>
-                    <h3>Nuevo producto</h3>
-                    <p>Agrega prendas a tu catálogo.</p>
-                    <a href="#seccion-agregar">AGREGAR PRENDA →</a>
+
+                    <span class="card-number">
+                        02
+                    </span>
+
+                    <h3>
+                        Nuevo producto
+                    </h3>
+
+                    <p>
+                        Agrega nuevas prendas con sus
+                        fotografías, precios y tallas.
+                    </p>
+
+                    <a href="#seccion-agregar">
+                        AGREGAR PRENDA →
+                    </a>
+
                 </article>
 
+
                 <article class="dashboard-card">
-                    <span class="card-number">03</span>
-                    <h3>Categorías</h3>
-                    <p>Poleras, polerones, jeans y pantalones.</p>
-                    <span class="card-category">4 CATEGORÍAS</span>
+
+                    <span class="card-number">
+                        03
+                    </span>
+
+                    <h3>
+                        Categorías
+                    </h3>
+
+                    <p>
+                        Poleras, polerones y jeans.
+                    </p>
+
+                    <span class="card-category">
+                        3 CATEGORÍAS
+                    </span>
+
                 </article>
 
             </section>
 
 
-            <!-- AGREGAR PRODUCTO -->
-            <section id="seccion-agregar" class="admin-section">
+            <!-- =================================
+                 FORMULARIO PARA AGREGAR PRODUCTOS
+            ================================== -->
+
+            <section
+                id="seccion-agregar"
+                class="admin-section"
+            >
 
                 <div class="section-heading">
+
                     <div>
-                        <span class="eyebrow">CATÁLOGO</span>
-                        <h2>Agregar producto</h2>
-                        <p>Completa los datos de la nueva prenda.</p>
+
+                        <span class="eyebrow">
+                            CATÁLOGO
+                        </span>
+
+                        <h2>
+                            Agregar producto
+                        </h2>
+
+                        <p>
+                            Completa los datos de la nueva prenda.
+                        </p>
+
                     </div>
 
-                    <span class="section-number">01 / 02</span>
+                    <span class="section-number">
+                        01 / 02
+                    </span>
+
                 </div>
 
 
-                <form id="producto-form" class="product-form">
+                <form
+                    id="producto-form"
+                    class="product-form"
+                >
 
                     <div class="form-grid">
 
+
+                        <!-- NOMBRE -->
+
                         <div class="form-field">
-                            <label for="nombre">Nombre del producto</label>
+
+                            <label for="nombre">
+                                Nombre del producto
+                            </label>
+
                             <input
                                 type="text"
                                 id="nombre"
                                 placeholder="Ej: Jeans recto con detalles"
                                 required
                             >
+
                         </div>
 
-                        <div class="form-field">
-                            <label for="categoria">Categoría</label>
 
-                            <select id="categoria" required>
-                                <option value="">Selecciona una categoría</option>
-                                <option value="poleras">Poleras</option>
-                                <option value="polerones">Polerones</option>
-                                <option value="jeans">Jeans</option>
-                                <option value="pantalones">Pantalones</option>
+                        <!-- CATEGORÍA -->
+
+                        <div class="form-field">
+
+                            <label for="categoria">
+                                Categoría
+                            </label>
+
+                            <select
+                                id="categoria"
+                                required
+                            >
+
+                                <option value="">
+                                    Selecciona una categoría
+                                </option>
+
+                                <option value="poleras">
+                                    Poleras
+                                </option>
+
+                                <option value="polerones">
+                                    Polerones
+                                </option>
+
+                                <option value="jeans">
+                                    Jeans
+                                </option>
+
                             </select>
+
                         </div>
 
+
+                        <!-- PRECIO -->
+
                         <div class="form-field">
-                            <label for="precio">Precio (CLP)</label>
+
+                            <label for="precio">
+                                Precio (CLP)
+                            </label>
+
                             <input
                                 type="number"
                                 id="precio"
@@ -233,33 +406,65 @@
                                 placeholder="Ej: 29990"
                                 required
                             >
+
                         </div>
 
+
+                        <!-- TALLAS -->
+
                         <div class="form-field">
-                            <label for="tallas">Tallas disponibles</label>
+
+                            <label for="tallas">
+                                Tallas disponibles
+                            </label>
+
                             <input
                                 type="text"
                                 id="tallas"
                                 placeholder="Ej: S, M, L, XL"
                                 required
                             >
+
                         </div>
 
+
+                        <!-- DESCRIPCIÓN -->
+
                         <div class="form-field full-width">
-                            <label for="descripcion">Descripción</label>
+
+                            <label for="descripcion">
+                                Descripción
+                            </label>
+
                             <textarea
                                 id="descripcion"
                                 placeholder="Describe los detalles de la prenda..."
                             ></textarea>
+
                         </div>
 
+
+                        <!-- IMAGEN -->
+
                         <div class="form-field full-width">
-                            <label for="imagen">Fotografía del producto</label>
+
+                            <label for="imagen">
+                                Fotografía del producto
+                            </label>
 
                             <div class="upload-area">
-                                <span class="upload-icon">＋</span>
-                                <strong>Selecciona una fotografía</strong>
-                                <small>JPG, PNG o WEBP · Máximo 5 MB</small>
+
+                                <span class="upload-icon">
+                                    ＋
+                                </span>
+
+                                <strong>
+                                    Selecciona una fotografía
+                                </strong>
+
+                                <small>
+                                    JPG, PNG o WEBP · Máximo 5 MB
+                                </small>
 
                                 <input
                                     type="file"
@@ -267,15 +472,25 @@
                                     accept="image/jpeg,image/png,image/webp"
                                     required
                                 >
+
                             </div>
+
                         </div>
 
                     </div>
 
+
+                    <!-- BOTÓN GUARDAR -->
+
                     <div class="form-actions">
-                        <button type="submit" class="btn-primary">
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                        >
                             GUARDAR PRODUCTO
                         </button>
+
                     </div>
 
                 </form>
@@ -283,29 +498,60 @@
             </section>
 
 
-            <!-- PRODUCTOS PUBLICADOS -->
+            <!-- =================================
+                 PRODUCTOS PUBLICADOS
+            ================================== -->
+
             <section
                 id="seccion-productos"
                 class="admin-section products-section"
             >
 
                 <div class="section-heading">
+
                     <div>
-                        <span class="eyebrow">INVENTARIO DIGITAL</span>
-                        <h2>Productos publicados</h2>
-                        <p>Administra las prendas de tu catálogo.</p>
+
+                        <span class="eyebrow">
+                            INVENTARIO DIGITAL
+                        </span>
+
+                        <h2>
+                            Productos publicados
+                        </h2>
+
+                        <p>
+                            Revisa y administra las prendas
+                            de tu catálogo.
+                        </p>
+
                     </div>
 
-                    <span class="section-number">02 / 02</span>
+                    <span class="section-number">
+                        02 / 02
+                    </span>
+
                 </div>
 
-                <div id="lista-productos" class="products-list"></div>
+
+                <!-- AQUÍ SE CARGAN LOS PRODUCTOS DESDE SUPABASE -->
+
+                <div
+                    id="lista-productos"
+                    class="products-list"
+                ></div>
 
             </section>
 
 
+            <!-- =================================
+                 PIE DEL ADMINISTRADOR
+            ================================== -->
+
             <footer class="admin-footer">
-                CZETA-GANG STORE · PANEL DE ADMINISTRACIÓN
+
+                CZETA-GANG STORE
+                · PANEL DE ADMINISTRACIÓN
+
             </footer>
 
         </main>
@@ -313,9 +559,14 @@
     </section>
 
 
-    <!-- CONEXIÓN CON SUPABASE -->
+    <!-- =================================
+         CONEXIÓN CON SUPABASE
+    ================================== -->
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <script src="js/supabase.js"></script>
+
     <script src="js/admin.js"></script>
 
 </body>

@@ -1,0 +1,16 @@
+CZETA-GANG STORE - REDISEÑO COMPLETO
+
+Este ZIP contiene los archivos nuevos del sitio y conserva las imágenes del proyecto original.
+
+IMPORTANTE:
+1. Haz una copia de seguridad de tu carpeta actual antes de reemplazar archivos.
+2. Reemplaza los archivos por los de este ZIP, manteniendo las carpetas css, js e img.
+3. Se añadió pantalones.html porque ese archivo no venía dentro del ZIP original.
+4. La conexión Supabase se conservó tal como estaba en tu proyecto.
+5. El número de WhatsApp configurado en js/productos.js se conservó: 56941742413.
+   Cámbialo allí solo si quieres usar otro número.
+6. El sitio sigue usando el bucket de Storage llamado "prendas" y la tabla "productos".
+7. Si al subir una foto aparece un error de permisos, revisa la política INSERT del bucket "prendas" en Supabase.
+8. Después de probarlo en Live Server, sube los archivos actualizados a GitHub Pages.
+
+Este rediseño no cambia la estructura de tu tabla ni elimina productos de Supabase.
