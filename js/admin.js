@@ -6,12 +6,9 @@
 ========================================== */
 
 
-/* ------------------------------------------
-   BLOQUE 1: IDENTIFICAR LOS ELEMENTOS HTML
-
-   Aquí JavaScript reconoce los formularios,
-   botones y espacios de tu archivo admin.html.
------------------------------------------- */
+/* ==========================================
+   BLOQUE 1: ELEMENTOS HTML
+========================================== */
 
 const loginForm = document.getElementById("login-form");
 const productoForm = document.getElementById("producto-form");
@@ -26,16 +23,9 @@ const recuperarBoton = document.getElementById("recuperar-boton");
 const cerrarSesionBoton = document.getElementById("cerrar-sesion");
 
 
-/* ------------------------------------------
-   BLOQUE 2: CATEGORÍAS PERMITIDAS
-
-   Aquí se establecen las únicas categorías
-   que se pueden utilizar para agregar prendas.
-
-   Si después quieres agregar otra categoría,
-   también tendrás que crear su página y
-   actualizar el catálogo.
------------------------------------------- */
+/* ==========================================
+   BLOQUE 2: CATEGORÍAS
+========================================== */
 
 const categoriasPermitidas = [
     "poleras",
@@ -43,13 +33,18 @@ const categoriasPermitidas = [
     "jeans"
 ];
 
+function normalizarCategoria(categoria) {
 
-/* ------------------------------------------
+    return String(categoria || "")
+        .trim()
+        .toLowerCase();
+
+}
+
+
+/* ==========================================
    BLOQUE 3: INICIAR SESIÓN
-
-   Comprueba el correo y la contraseña
-   utilizando la autenticación de Supabase.
------------------------------------------- */
+========================================== */
 
 loginForm.addEventListener("submit", async (e) => {
 
@@ -58,9 +53,9 @@ loginForm.addEventListener("submit", async (e) => {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
-    mensaje.textContent = "Comprobando acceso...";
-
     const boton = loginForm.querySelector('button[type="submit"]');
+
+    mensaje.textContent = "Comprobando acceso...";
 
     boton.disabled = true;
 
@@ -79,6 +74,7 @@ loginForm.addEventListener("submit", async (e) => {
             console.error(error.message);
 
             return;
+
         }
 
         mensaje.textContent = "";
@@ -101,14 +97,9 @@ loginForm.addEventListener("submit", async (e) => {
 });
 
 
-/* ------------------------------------------
+/* ==========================================
    BLOQUE 4: RECUPERAR CONTRASEÑA
-
-   Envía un correo para recuperar el acceso.
-
-   También detecta automáticamente la dirección
-   de tu sitio cuando lo publiques en GitHub Pages.
------------------------------------------- */
+========================================== */
 
 async function recuperarContrasena() {
 
@@ -121,29 +112,17 @@ async function recuperarContrasena() {
         document.getElementById("email").focus();
 
         return;
+
     }
 
-    const confirmar = confirm(
-        "¿Quieres enviar un correo para recuperar la contraseña?"
-    );
-
-    if (!confirmar) return;
+    if (!confirm("¿Quieres enviar un correo para recuperar la contraseña?")) {
+        return;
+    }
 
     recuperarBoton.disabled = true;
-
     recuperarBoton.textContent = "ENVIANDO...";
 
     try {
-
-        /*
-          Detecta la carpeta del proyecto.
-
-          Ejemplo local:
-          http://127.0.0.1:5500/recuperar.html
-
-          Ejemplo GitHub Pages:
-          https://usuario.github.io/proyecto/recuperar.html
-        */
 
         const basePath = window.location.pathname.replace(
             /admin\.html$/,
@@ -152,7 +131,6 @@ async function recuperarContrasena() {
 
         const redirectUrl =
             `${window.location.origin}${basePath}recuperar.html`;
-
 
         const { error } = await supabaseClient.auth.resetPasswordForEmail(
             email,
@@ -166,6 +144,7 @@ async function recuperarContrasena() {
             alert("No se pudo enviar el correo: " + error.message);
 
             return;
+
         }
 
         alert(
@@ -191,12 +170,9 @@ async function recuperarContrasena() {
 recuperarBoton.addEventListener("click", recuperarContrasena);
 
 
-/* ------------------------------------------
-   BLOQUE 5: MOSTRAR EL PANEL
-
-   Oculta la pantalla de inicio de sesión
-   y muestra el administrador.
------------------------------------------- */
+/* ==========================================
+   BLOQUE 5: MOSTRAR PANEL
+========================================== */
 
 function mostrarPanel() {
 
@@ -209,14 +185,9 @@ function mostrarPanel() {
 }
 
 
-/* ------------------------------------------
+/* ==========================================
    BLOQUE 6: COMPROBAR SESIÓN
-
-   Comprueba si ya habías iniciado sesión.
-
-   Así no necesitas ingresar nuevamente
-   cada vez que recargas la página.
------------------------------------------- */
+========================================== */
 
 async function revisarSesion() {
 
@@ -229,6 +200,7 @@ async function revisarSesion() {
             console.error("Error al comprobar sesión:", error.message);
 
             return;
+
         }
 
         if (data.session) {
@@ -246,13 +218,9 @@ async function revisarSesion() {
 }
 
 
-/* ------------------------------------------
+/* ==========================================
    BLOQUE 7: CARGAR PRODUCTOS
-
-   Obtiene las prendas guardadas en la tabla
-   productos de Supabase y las muestra
-   dentro del administrador.
------------------------------------------- */
+========================================== */
 
 async function cargarProductos() {
 
@@ -269,9 +237,10 @@ async function cargarProductos() {
 
             lista.textContent = "No se pudieron cargar los productos.";
 
-            console.error("Error al cargar productos:", error.message);
+            console.error(error.message);
 
             return;
+
         }
 
         lista.innerHTML = "";
@@ -282,19 +251,16 @@ async function cargarProductos() {
                 "Todavía no tienes productos publicados.";
 
             return;
+
         }
 
 
-        // RECORRER TODOS LOS PRODUCTOS
-
-        data.forEach((producto) => {
+        data.forEach(producto => {
 
             const tarjeta = document.createElement("article");
 
             tarjeta.className = "admin-product-card";
 
-
-            // IMAGEN DEL PRODUCTO
 
             const imagen = document.createElement("img");
 
@@ -304,8 +270,6 @@ async function cargarProductos() {
 
             imagen.loading = "lazy";
 
-
-            // INFORMACIÓN DEL PRODUCTO
 
             const informacion = document.createElement("div");
 
@@ -328,16 +292,18 @@ async function cargarProductos() {
             precio.className = "admin-product-price";
 
             precio.textContent =
-                "$" + Number(producto.precio).toLocaleString("es-CL");
+                Number(producto.precio).toLocaleString("es-CL", {
+                    style: "currency",
+                    currency: "CLP",
+                    maximumFractionDigits: 0
+                });
 
 
             const tallas = document.createElement("p");
 
             tallas.textContent =
-                "Tallas: " + producto.tallas;
+                "Tallas: " + (producto.tallas || "Consultar");
 
-
-            // BOTÓN PARA ELIMINAR
 
             const eliminar = document.createElement("button");
 
@@ -353,8 +319,6 @@ async function cargarProductos() {
 
             });
 
-
-            // COLOCAR LOS ELEMENTOS EN LA TARJETA
 
             informacion.append(
                 nombre,
@@ -385,23 +349,13 @@ async function cargarProductos() {
 }
 
 
-/* ------------------------------------------
+/* ==========================================
    BLOQUE 8: AGREGAR PRODUCTOS
-
-   Este bloque:
-   1. Obtiene los datos del formulario.
-   2. Comprueba que estén completos.
-   3. Comprueba el formato y tamaño de imagen.
-   4. Sube la imagen al almacenamiento prendas.
-   5. Guarda los datos en la tabla productos.
------------------------------------------- */
+========================================== */
 
 productoForm.addEventListener("submit", async (e) => {
 
     e.preventDefault();
-
-
-    // OBTENER LOS DATOS DEL FORMULARIO
 
     const archivo = document.getElementById("imagen").files[0];
 
@@ -411,7 +365,9 @@ productoForm.addEventListener("submit", async (e) => {
 
     const nombre = document.getElementById("nombre").value.trim();
 
-    const categoria = document.getElementById("categoria").value;
+    const categoria = normalizarCategoria(
+        document.getElementById("categoria").value
+    );
 
     const precio = Number(
         document.getElementById("precio").value
@@ -422,37 +378,40 @@ productoForm.addEventListener("submit", async (e) => {
     const descripcion = document.getElementById("descripcion").value.trim();
 
 
-    // COMPROBAR LOS CAMPOS OBLIGATORIOS
+    // VALIDAR CAMPOS
 
     if (!nombre || !categoria || !precio || !tallas || !archivo) {
 
         alert("Completa todos los campos obligatorios.");
 
         return;
+
     }
 
 
-    // COMPROBAR LA CATEGORÍA
+    // VALIDAR CATEGORÍA
 
     if (!categoriasPermitidas.includes(categoria)) {
 
         alert("Selecciona una categoría válida.");
 
         return;
+
     }
 
 
-    // COMPROBAR EL PRECIO
+    // VALIDAR PRECIO
 
     if (!Number.isFinite(precio) || precio <= 0) {
 
         alert("Ingresa un precio válido.");
 
         return;
+
     }
 
 
-    // COMPROBAR EL FORMATO DE LA IMAGEN
+    // VALIDAR IMAGEN
 
     const tiposPermitidos = [
         "image/jpeg",
@@ -465,16 +424,15 @@ productoForm.addEventListener("submit", async (e) => {
         alert("Formato de imagen no permitido. Usa JPG, PNG o WEBP.");
 
         return;
+
     }
-
-
-    // COMPROBAR EL TAMAÑO DE LA IMAGEN
 
     if (archivo.size > 5 * 1024 * 1024) {
 
         alert("La fotografía debe pesar menos de 5 MB.");
 
         return;
+
     }
 
 
@@ -487,8 +445,7 @@ productoForm.addEventListener("submit", async (e) => {
 
     try {
 
-
-        // CREAR UN NOMBRE ÚNICO PARA LA IMAGEN
+        // CREAR NOMBRE ÚNICO
 
         const identificador = crypto.randomUUID
             ? crypto.randomUUID()
@@ -502,7 +459,7 @@ productoForm.addEventListener("submit", async (e) => {
         nombreArchivo = `${identificador}-${nombreSeguro}`;
 
 
-        // SUBIR LA IMAGEN A SUPABASE STORAGE
+        // SUBIR IMAGEN
 
         const { error: errorSubida } = await supabaseClient.storage
             .from("prendas")
@@ -510,15 +467,14 @@ productoForm.addEventListener("submit", async (e) => {
 
         if (errorSubida) {
 
-            alert(
-                "Error al subir la fotografía: " + errorSubida.message
-            );
+            alert("Error al subir la fotografía: " + errorSubida.message);
 
             return;
+
         }
 
 
-        // OBTENER LA DIRECCIÓN PÚBLICA DE LA IMAGEN
+        // OBTENER URL PÚBLICA
 
         const { data: imagenData } = supabaseClient.storage
             .from("prendas")
@@ -526,19 +482,20 @@ productoForm.addEventListener("submit", async (e) => {
 
         if (!imagenData || !imagenData.publicUrl) {
 
-            alert("No se pudo obtener la dirección de la fotografía.");
-
             await supabaseClient.storage
                 .from("prendas")
                 .remove([nombreArchivo]);
 
             nombreArchivo = null;
 
+            alert("No se pudo obtener la dirección de la fotografía.");
+
             return;
+
         }
 
 
-        // PREPARAR LOS DATOS DEL PRODUCTO
+        // PREPARAR PRODUCTO
 
         const producto = {
             nombre: nombre,
@@ -550,15 +507,13 @@ productoForm.addEventListener("submit", async (e) => {
         };
 
 
-        // GUARDAR EL PRODUCTO EN LA TABLA PRODUCTOS
+        // GUARDAR EN SUPABASE
 
         const { error } = await supabaseClient
             .from("productos")
-            .insert(producto);
+            .insert([producto]);
 
         if (error) {
-
-            // Si falla el registro, intenta borrar la imagen subida.
 
             await supabaseClient.storage
                 .from("prendas")
@@ -569,10 +524,11 @@ productoForm.addEventListener("submit", async (e) => {
             alert("Error al guardar el producto: " + error.message);
 
             return;
+
         }
 
 
-        // CONFIRMAR QUE SE GUARDÓ CORRECTAMENTE
+        // CONFIRMAR
 
         alert("¡Producto agregado correctamente!");
 
@@ -582,9 +538,9 @@ productoForm.addEventListener("submit", async (e) => {
 
     } catch (error) {
 
-        alert("Ocurrió un problema al guardar el producto.");
+        console.error("Error al agregar producto:", error);
 
-        console.error(error);
+        alert("Ocurrió un problema al guardar el producto.");
 
     } finally {
 
@@ -597,30 +553,21 @@ productoForm.addEventListener("submit", async (e) => {
 });
 
 
-/* ------------------------------------------
+/* ==========================================
    BLOQUE 9: ELIMINAR PRODUCTOS
-
-   Elimina el registro seleccionado de la
-   tabla productos de Supabase.
------------------------------------------- */
+========================================== */
 
 async function eliminarProducto(id, boton) {
 
-    const confirmar = confirm(
+    if (!confirm(
         "¿Estás seguro de que quieres eliminar este producto del catálogo?"
-    );
-
-    if (!confirmar) return;
-
-
-    if (boton) {
-
-        boton.disabled = true;
-
-        boton.textContent = "ELIMINANDO...";
-
+    )) {
+        return;
     }
 
+    boton.disabled = true;
+
+    boton.textContent = "ELIMINANDO...";
 
     try {
 
@@ -633,15 +580,12 @@ async function eliminarProducto(id, boton) {
 
             alert("No se pudo eliminar el producto: " + error.message);
 
-            if (boton) {
+            boton.disabled = false;
 
-                boton.disabled = false;
-
-                boton.textContent = "ELIMINAR PRODUCTO";
-
-            }
+            boton.textContent = "ELIMINAR PRODUCTO";
 
             return;
+
         }
 
         alert("Producto eliminado correctamente.");
@@ -650,37 +594,28 @@ async function eliminarProducto(id, boton) {
 
     } catch (error) {
 
-        alert("Ocurrió un problema al eliminar el producto.");
-
         console.error(error);
 
-        if (boton) {
+        alert("Ocurrió un problema al eliminar el producto.");
 
-            boton.disabled = false;
+        boton.disabled = false;
 
-            boton.textContent = "ELIMINAR PRODUCTO";
-
-        }
+        boton.textContent = "ELIMINAR PRODUCTO";
 
     }
 
 }
 
 
-/* ------------------------------------------
+/* ==========================================
    BLOQUE 10: CERRAR SESIÓN
-
-   Cierra la cuenta de Supabase y vuelve
-   a mostrar el formulario de inicio.
------------------------------------------- */
+========================================== */
 
 cerrarSesionBoton.addEventListener("click", async () => {
 
-    const confirmar = confirm(
-        "¿Quieres cerrar tu sesión de administrador?"
-    );
-
-    if (!confirmar) return;
+    if (!confirm("¿Quieres cerrar tu sesión de administrador?")) {
+        return;
+    }
 
     try {
 
@@ -691,6 +626,7 @@ cerrarSesionBoton.addEventListener("click", async () => {
             alert("No se pudo cerrar sesión: " + error.message);
 
             return;
+
         }
 
         panel.hidden = true;
@@ -703,20 +639,17 @@ cerrarSesionBoton.addEventListener("click", async () => {
 
     } catch (error) {
 
-        alert("Ocurrió un problema al cerrar sesión.");
-
         console.error(error);
+
+        alert("Ocurrió un problema al cerrar sesión.");
 
     }
 
 });
 
 
-/* ------------------------------------------
+/* ==========================================
    BLOQUE 11: INICIAR COMPROBACIÓN
-
-   Ejecuta la comprobación de sesión cuando
-   se abre el administrador.
------------------------------------------- */
+========================================== */
 
 revisarSesion();
