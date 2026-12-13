@@ -2,25 +2,18 @@
 /* ==========================================
    CZETA-GANG STORE
    CATÁLOGO DE PRODUCTOS
-   CONEXIÓN CON SUPABASE
 ========================================== */
-
-const supabase = supabaseClient;
 
 const numeroWhatsApp = "56941742413";
 
 const contenedor = document.getElementById("productos");
 const categoriaActual = document.body.dataset.categoria;
 
-
 // NORMALIZAR CATEGORÍAS
 
 function normalizarCategoria(categoria) {
-    return String(categoria || "")
-        .trim()
-        .toLowerCase();
+    return String(categoria || "").trim().toLowerCase();
 }
-
 
 // CARGAR PRODUCTOS
 
@@ -38,13 +31,13 @@ async function cargarProductosTienda() {
 
     try {
 
-        const { data, error } = await supabase
+        const { data, error } = await supabaseClient
             .from("productos")
             .select("*")
             .order("created_at", { ascending: false });
 
         if (error) {
-            console.error("Error al cargar productos:", error.message);
+            console.error("Error al cargar productos:", error);
             contenedor.textContent = "No se pudieron cargar los productos.";
             return;
         }
@@ -53,40 +46,26 @@ async function cargarProductosTienda() {
 
         const categoriaBuscada = normalizarCategoria(categoriaActual);
 
-        const productosFiltrados = (data || []).filter(producto => {
+        const productosFiltrados = (data || []).filter(producto =>
+            normalizarCategoria(producto.categoria) === categoriaBuscada
+        );
 
-            return normalizarCategoria(producto.categoria) === categoriaBuscada;
-
-        });
-
-
-        // MOSTRAR CADA PRODUCTO
+        // MOSTRAR PRODUCTOS
 
         productosFiltrados.forEach(producto => {
 
             const tarjeta = document.createElement("article");
             tarjeta.className = "producto";
 
-
-            // IMAGEN
-
             const imagen = document.createElement("img");
-
             imagen.src = producto.imagen_url;
             imagen.alt = producto.nombre || "Producto CZETA-GANG";
             imagen.loading = "lazy";
 
-
-            // NOMBRE
-
             const nombre = document.createElement("h3");
             nombre.textContent = producto.nombre;
 
-
-            // PRECIO
-
             const precio = document.createElement("p");
-
             precio.className = "precio";
 
             precio.textContent = Number(producto.precio).toLocaleString("es-CL", {
@@ -95,18 +74,10 @@ async function cargarProductosTienda() {
                 maximumFractionDigits: 0
             });
 
-
-            // TALLAS
-
             const tallas = document.createElement("p");
-
             tallas.textContent = "Tallas: " + (producto.tallas || "Consultar");
 
-
-            // BOTÓN WHATSAPP
-
             const boton = document.createElement("a");
-
             boton.className = "boton-whatsapp";
             boton.textContent = "CONSULTAR POR WHATSAPP";
 
@@ -115,38 +86,25 @@ async function cargarProductosTienda() {
             );
 
             boton.href = "https://wa.me/" + numeroWhatsApp + "?text=" + mensaje;
-
             boton.target = "_blank";
             boton.rel = "noopener noreferrer";
 
-
-            // UNIR ELEMENTOS
-
-            tarjeta.append(
-                imagen,
-                nombre,
-                precio,
-                tallas,
-                boton
-            );
+            tarjeta.append(imagen, nombre, precio, tallas, boton);
 
             contenedor.appendChild(tarjeta);
 
         });
 
-
-        // SI NO HAY PRODUCTOS
+        // SI NO EXISTEN PRODUCTOS
 
         if (productosFiltrados.length === 0) {
-
             contenedor.textContent =
                 "Próximamente tendremos nuevas prendas.";
-
         }
 
     } catch (error) {
 
-        console.error("Error inesperado:", error);
+        console.error("Error inesperado al cargar productos:", error);
 
         contenedor.textContent =
             "Ocurrió un problema al cargar los productos.";
@@ -154,7 +112,6 @@ async function cargarProductosTienda() {
     }
 
 }
-
 
 // EJECUTAR
 
